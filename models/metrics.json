@@ -1,0 +1,105 @@
+{
+  "sklearn_version": "1.7.2",
+  "python_version": "3.10.12",
+  "model": "lgbm",
+  "label": "LightGBM",
+  "log_target": true,
+  "tuned": true,
+  "best_params": {
+    "regressor__model__subsample": 1.0,
+    "regressor__model__num_leaves": 31,
+    "regressor__model__n_estimators": 700,
+    "regressor__model__min_child_samples": 20,
+    "regressor__model__learning_rate": 0.05,
+    "regressor__model__colsample_bytree": 0.8
+  },
+  "n_train": 5508,
+  "n_test": 1378,
+  "cross_validation": [
+    {
+      "model": "lgbm",
+      "label": "LightGBM",
+      "cv_rmse": 121609.85970027086,
+      "cv_rmse_std": 10311.565694259245
+    },
+    {
+      "model": "xgb",
+      "label": "XGBoost",
+      "cv_rmse": 123083.7015625,
+      "cv_rmse_std": 8970.237111328608
+    },
+    {
+      "model": "rf",
+      "label": "Random Forest",
+      "cv_rmse": 129019.29009051356,
+      "cv_rmse_std": 10666.139770508984
+    },
+    {
+      "model": "ridge",
+      "label": "Ridge Regression",
+      "cv_rmse": 139670.10892306786,
+      "cv_rmse_std": 5876.625074407571
+    },
+    {
+      "model": "linear",
+      "label": "Linear Regression",
+      "cv_rmse": 139682.71910440153,
+      "cv_rmse_std": 5972.064317059195
+    },
+    {
+      "model": "dummy",
+      "label": "Baseline (predict the median price)",
+      "cv_rmse": 405261.8306791675,
+      "cv_rmse_std": 10418.204879043404
+    }
+  ],
+  "train": {
+    "rmse": 64536.453328153155,
+    "mae": 41751.53240802748,
+    "r2": 0.9732856285935088,
+    "mape": 9.816404591597141
+  },
+  "test": {
+    "rmse": 109650.61934005756,
+    "mae": 67418.42039362824,
+    "r2": 0.908069081793058,
+    "mape": 16.24856625852948
+  },
+  "error_by_price_band": [
+    {
+      "band": "(29998.0, 217000.0]",
+      "listings": "276",
+      "median_price": "150000.0",
+      "mae": "31769.7",
+      "mape": "27.4"
+    },
+    {
+      "band": "(217000.0, 340000.0]",
+      "listings": "279",
+      "median_price": "280000.0",
+      "mae": "45381.0",
+      "mape": "16.3"
+    },
+    {
+      "band": "(340000.0, 491000.0]",
+      "listings": "272",
+      "median_price": "400000.0",
+      "mae": "51644.4",
+      "mape": "12.8"
+    },
+    {
+      "band": "(491000.0, 700000.0]",
+      "listings": "298",
+      "median_price": "600000.0",
+      "mae": "70343.8",
+      "mape": "11.9"
+    },
+    {
+      "band": "(700000.0, 3000000.0]",
+      "listings": "253",
+      "median_price": "919999.0",
+      "mae": "144123.1",
+      "mape": "12.8"
+    }
+  ]
+}
