@@ -303,6 +303,4 @@ python main.py app
 
 ---
 
-## License
 
-MIT — see [LICENSE](LICENSE).
